@@ -1,0 +1,39 @@
+{
+  "name": "phishing-email-outlook-addin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm:dev:web\" \"npm:dev:api\"",
+    "dev:web": "vite",
+    "dev:api": "tsx watch server/index.ts",
+    "build": "tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.0.0",
+    "@types/adm-zip": "^0.5.8",
+    "7zip-bin": "^5.2.0",
+    "adm-zip": "^0.5.17",
+    "concurrently": "^9.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "jpeg-js": "^0.4.4",
+    "jsqr": "^1.4.0",
+    "node-7z": "^3.0.0",
+    "pdfjs-dist": "^5.7.284",
+    "pngjs": "^7.0.0",
+    "postal-mime": "^2.7.4"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.1",
+    "@types/node": "^24.0.0",
+    "@types/office-js": "^1.0.589",
+    "@types/pngjs": "^6.0.5",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.2"
+  }
+}

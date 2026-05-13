@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp
+  xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xsi:type="MailApp">
+  <Id>9c0d3e3f-7a7d-4e45-9dd2-c2a4c0b4d9c1</Id>
+  <Version>0.1.0.0</Version>
+  <ProviderName>Phishing Email Outlook Add-in</ProviderName>
+  <DefaultLocale>zh-CN</DefaultLocale>
+  <DisplayName DefaultValue="Phishing Email Analyzer" />
+  <Description DefaultValue="Analyze mail headers, URLs, attachments, and body content for phishing signals." />
+  <IconUrl DefaultValue="https://localhost:3000/assets/icon-32.svg" />
+  <HighResolutionIconUrl DefaultValue="https://localhost:3000/assets/icon-80.svg" />
+  <SupportUrl DefaultValue="https://localhost:3000/support.html" />
+  <AppDomains>
+    <AppDomain>https://localhost:3000</AppDomain>
+    <AppDomain>http://localhost:4000</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox" />
+  </Hosts>
+  <Requirements>
+    <Sets DefaultMinVersion="1.8">
+      <Set Name="Mailbox" MinVersion="1.8" />
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemRead">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://localhost:3000/index.html" />
+        <RequestedHeight>450</RequestedHeight>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadItem</Permissions>
+  <Rule xsi:type="RuleCollection" Mode="Or">
+    <Rule xsi:type="ItemIs" ItemType="Message" FormType="Read" />
+  </Rule>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <Hosts>
+      <Host xsi:type="MailHost">
+        <DesktopFormFactor>
+          <FunctionFile resid="residFunctionFile" />
+          <ExtensionPoint xsi:type="MessageReadCommandSurface">
+            <OfficeTab id="TabDefault">
+              <Group id="msgReadGroup">
+                <Label resid="residGroupLabel" />
+                <Control xsi:type="Button" id="msgReadOpenPaneButton">
+                  <Label resid="residButtonLabel" />
+                  <Supertip>
+                    <Title resid="residButtonLabel" />
+                    <Description resid="residButtonTip" />
+                  </Supertip>
+                  <Icon>
+                    <bt:Image size="16" resid="residIcon16" />
+                    <bt:Image size="32" resid="residIcon32" />
+                    <bt:Image size="80" resid="residIcon80" />
+                  </Icon>
+                  <Action xsi:type="ShowTaskpane">
+                    <SourceLocation resid="residTaskpaneUrl" />
+                  </Action>
+                </Control>
+              </Group>
+            </OfficeTab>
+          </ExtensionPoint>
+        </DesktopFormFactor>
+      </Host>
+    </Hosts>
+    <Resources>
+      <bt:Images>
+        <bt:Image id="residIcon16" DefaultValue="https://localhost:3000/assets/icon-16.svg" />
+        <bt:Image id="residIcon32" DefaultValue="https://localhost:3000/assets/icon-32.svg" />
+        <bt:Image id="residIcon80" DefaultValue="https://localhost:3000/assets/icon-80.svg" />
+      </bt:Images>
+      <bt:Urls>
+        <bt:Url id="residFunctionFile" DefaultValue="https://localhost:3000/commands.html" />
+        <bt:Url id="residTaskpaneUrl" DefaultValue="https://localhost:3000/index.html" />
+      </bt:Urls>
+      <bt:ShortStrings>
+        <bt:String id="residGroupLabel" DefaultValue="Phishing Analyzer" />
+        <bt:String id="residButtonLabel" DefaultValue="Analyze Mail" />
+      </bt:ShortStrings>
+      <bt:LongStrings>
+        <bt:String id="residButtonTip" DefaultValue="Analyze headers, URLs, attachments, and body content." />
+      </bt:LongStrings>
+    </Resources>
+  </VersionOverrides>
+</OfficeApp>
