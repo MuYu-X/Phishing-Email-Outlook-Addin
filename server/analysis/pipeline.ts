@@ -2,21 +2,35 @@ import type { MailSnapshot, Ioc } from "../types";
 import { analyzeHeaders } from "./headers";
 import { enrichArchiveAttachments, type ArchiveProcessingResult } from "./archives";
 import { analyzeContentSignals, type ContentSignals } from "./content-signals";
+<<<<<<< HEAD
 import { buildIndicators, extractUrlArtifactsAsync } from "./iocs";
 import { analyzeLinkChains, getIntelUrlsFromChains, type LinkChain } from "./link-chains";
 import { queryVirusTotal } from "../clients/virustotal";
 import { queryThreatBook } from "../clients/threatbook";
 import { resolveAnalysisTarget } from "./attached-email";
 import { analyzeHandlingRecommendation, analyzeMailSemantics } from "../clients/ai";
+=======
+import { buildIndicators, extractUrlArtifactsAsync, extractUrlsAsync } from "./iocs";
+import { queryVirusTotal } from "../clients/virustotal";
+import { queryThreatBook } from "../clients/threatbook";
+import { resolveAnalysisTarget } from "./attached-email";
+import { analyzeMailSemantics } from "../clients/ai";
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
 
 export type AnalysisReport = {
   headerAnalysis: ReturnType<typeof analyzeHeaders>;
   archiveResults: ArchiveProcessingResult[];
+<<<<<<< HEAD
   linkChains: LinkChain[];
   contentSignals: ContentSignals;
   extracted: {
     urls: string[];
     intelUrls: string[];
+=======
+  contentSignals: ContentSignals;
+  extracted: {
+    urls: string[];
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     indicators: Ioc[];
   };
   recommendations: {
@@ -28,7 +42,10 @@ export type AnalysisReport = {
     threatbook: Awaited<ReturnType<typeof queryThreatBook>>[];
   };
   aiSummary: Awaited<ReturnType<typeof analyzeMailSemantics>>;
+<<<<<<< HEAD
   aiRecommendation: Awaited<ReturnType<typeof analyzeHandlingRecommendation>>;
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   summary: string;
 };
 
@@ -121,6 +138,7 @@ function formatList(values: string[]) {
   return values.length ? values.join(", ") : "none";
 }
 
+<<<<<<< HEAD
 function formatUrlChainLine(label: string, value: string) {
   return `    ${label}: ${value}`;
 }
@@ -279,6 +297,8 @@ function isCommonSharedPlatformDomain(domain: string) {
   );
 }
 
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
 export async function runAnalysis(
   snapshot: MailSnapshot,
   env: {
@@ -306,6 +326,7 @@ export async function runAnalysis(
 
   const headerAnalysis = analyzeHeaders(snapshot.rawHeaders);
   const urlArtifacts = await extractUrlArtifactsAsync(snapshot);
+<<<<<<< HEAD
   const urls = [...new Set(urlArtifacts.map((item) => item.url))];
   const linkChains = await analyzeLinkChains(urlArtifacts);
   const bodyChainOriginalUrls = new Set(linkChains.map((item) => item.normalizedOriginal));
@@ -313,6 +334,10 @@ export async function runAnalysis(
   const intelUrls = [...new Set([...nonChainUrls, ...getIntelUrlsFromChains(linkChains)])];
   const urlDomains = extractUrlDomains(intelUrls);
   const urlHostDomainsForIntel = urlDomains.filter((domain) => !isCommonSharedPlatformDomain(domain));
+=======
+  const urls = await extractUrlsAsync(snapshot);
+  const urlDomains = extractUrlDomains(urls);
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   const bodyQrUrls = urlArtifacts.filter((item) => item.source === "body-qr").map((item) => item.url);
   const bodyQrDisplayUrls = urlArtifacts.filter((item) => item.source === "body-qr").map((item) => item.raw);
   const attachmentArtifactLines = urlArtifacts
@@ -320,6 +345,7 @@ export async function runAnalysis(
     .map((item) => `  - ${item.container ?? "attachment"} [${item.source}]: ${defangUrl(item.raw)}`);
   const attachmentHashes = snapshot.attachments.flatMap((item) => (item.sha256 ? [item.sha256] : []));
   const threatbookEnabled = Boolean(env.threatbookApiKey?.trim());
+<<<<<<< HEAD
   const headerFromDomainsForIntel = headerAnalysis.headerFromDomains.filter((domain) => !isCommonMailboxProviderDomain(domain));
   const mailFromDomainsForIntel = headerAnalysis.mailFromDomains.filter((domain) => !isCommonMailboxProviderDomain(domain));
   const indicators = buildIndicators({
@@ -329,6 +355,14 @@ export async function runAnalysis(
     routerDomains: headerAnalysis.firstHopRdns ? [headerAnalysis.firstHopRdns] : [],
     headerFromDomains: headerFromDomainsForIntel,
     mailFromDomains: mailFromDomainsForIntel,
+=======
+  const indicators = buildIndicators({
+    urls,
+    routerIps: headerAnalysis.routerIps,
+    routerDomains: headerAnalysis.firstHopRdns ? [headerAnalysis.firstHopRdns] : [],
+    headerFromDomains: headerAnalysis.headerFromDomains,
+    mailFromDomains: headerAnalysis.mailFromDomains,
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     attachmentHashes,
   });
   const contentSignals = analyzeContentSignals({
@@ -336,6 +370,7 @@ export async function runAnalysis(
     headerFromDomains: headerAnalysis.headerFromDomains,
     mailFromDomains: headerAnalysis.mailFromDomains,
     firstHopRdns: headerAnalysis.firstHopRdns,
+<<<<<<< HEAD
     urls: intelUrls,
   });
 
@@ -348,6 +383,15 @@ export async function runAnalysis(
   const threatbook = threatbookEnabled
     ? await Promise.all(
         threatbookIndicators.map((ioc) =>
+=======
+    urls,
+  });
+
+  const virustotal = await Promise.all(indicators.map((ioc) => queryVirusTotal(ioc, env.vtApiKey)));
+  const threatbook = threatbookEnabled
+    ? await Promise.all(
+        indicators.map((ioc) =>
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
           queryThreatBook(ioc, {
             apiKey: env.threatbookApiKey,
           }),
@@ -366,6 +410,7 @@ export async function runAnalysis(
       model: env.aiModel,
     },
   );
+<<<<<<< HEAD
   const marketingHeuristics = detectMarketingHeuristics({
     subject: snapshot.subject,
     bodyText: snapshot.bodyText,
@@ -380,11 +425,16 @@ export async function runAnalysis(
             : `yes: ${marketingHeuristics.reasons.join(", ")}`,
       }
     : aiSummary;
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
 
   const routeIp = headerAnalysis.routerIps[0] ?? "none";
   const routeRdns = headerAnalysis.firstHopRdns ?? "none";
   const senderDomains = [...new Set([...headerAnalysis.headerFromDomains, ...headerAnalysis.mailFromDomains])];
+<<<<<<< HEAD
   const commonMailboxProviderSenderDomains = senderDomains.filter(isCommonMailboxProviderDomain);
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   const headerDomainsForLookup = [...new Set(routeRdns !== "none" ? [...senderDomains, routeRdns] : senderDomains)];
 
   const vtByKey = new Map(virustotal.map((item) => [`${item.indicator.kind}:${item.indicator.value}`, item]));
@@ -400,11 +450,16 @@ export async function runAnalysis(
     const tb = tbByKey.get(`domain:${domain}`);
     return Boolean((vt && isHighRisk(vt.verdict)) || (tb && isHighRisk(tb.verdict)));
   });
+<<<<<<< HEAD
   const riskySenderDomainsForRecommendation = riskyHeaderDomains.filter(
     (domain) => domain !== routeRdns && !isCommonMailboxProviderDomain(domain),
   );
 
   const riskyUrls = intelUrls.filter((url) => {
+=======
+
+  const riskyUrls = urls.filter((url) => {
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     const vt = vtByKey.get(`url:${url}`);
     const tb = tbByKey.get(`url:${url}`);
     return Boolean((vt && isHighRisk(vt.verdict)) || (tb && isHighRisk(tb.verdict)));
@@ -424,8 +479,13 @@ export async function runAnalysis(
       ...(routeRdns !== "none" && riskyHeaderDomains.includes(routeRdns)
         ? [`Block RDNS: ${routeRdns}`]
         : []),
+<<<<<<< HEAD
       ...(riskySenderDomainsForRecommendation.length
         ? [`Block sender domain(s): ${riskySenderDomainsForRecommendation.join(", ")}`]
+=======
+      ...(riskyHeaderDomains.filter((domain) => domain !== routeRdns).length
+        ? [`Block sender domain(s): ${riskyHeaderDomains.filter((domain) => domain !== routeRdns).join(", ")}`]
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
         : []),
     ],
     fw: [
@@ -437,6 +497,7 @@ export async function runAnalysis(
   if (!recommendations.esg.length) recommendations.esg = ["No clear ESG block recommendation"];
   if (!recommendations.fw.length) recommendations.fw = ["No clear FW block recommendation"];
 
+<<<<<<< HEAD
   const displayUrlArtifacts = [
     ...new Map(
       urlArtifacts
@@ -462,6 +523,10 @@ export async function runAnalysis(
         return lines;
       })
     : ["  - none"];
+=======
+  const displayUrls = [...new Set(urlArtifacts.filter((item) => item.source === "body-text" || item.source === "body-html").map((item) => item.raw))];
+  const urlLines = displayUrls.length ? displayUrls.map((url) => `  - ${defangUrl(url)}`) : ["  - none"];
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   const bodyQrLines = bodyQrDisplayUrls.length ? bodyQrDisplayUrls.map((url) => `  - ${defangUrl(url)}`) : ["  - none"];
   const attachmentLines = snapshot.attachments.length
     ? snapshot.attachments.map((attachment) => {
@@ -520,6 +585,7 @@ export async function runAnalysis(
         : []),
   ];
 
+<<<<<<< HEAD
   const baseSummary = [
     `Email Summary:`,
     `  - Intent: ${normalizedAiSummary?.intent ?? "disabled"}`,
@@ -530,13 +596,28 @@ export async function runAnalysis(
     `  - Finance or Account Security Context: ${normalizedAiSummary?.involvesFinanceOrAccountSecurity ?? "disabled"}`,
     `  - Marketing or Spam: ${normalizedAiSummary?.isMarketingOrSpam ?? "disabled"}`,
     `  - Risk Level: ${normalizedAiSummary?.riskLevel ?? "disabled"}`,
+=======
+  const summary = [
+    `AI Summary:`,
+    `  - Intent: ${aiSummary?.intent ?? "disabled"}`,
+    `  - Requested Action: ${aiSummary?.requestedAction ?? "disabled"}`,
+    `  - Psychological Triggers: ${aiSummary?.psychologicalTriggers ?? "disabled"}`,
+    `  - Pretexting Scenario: ${aiSummary?.pretextingScenario ?? "disabled"}`,
+    `  - Asks for Sensitive Credentials: ${aiSummary?.asksForSensitiveCredentials ?? "disabled"}`,
+    `  - Finance or Account Security Context: ${aiSummary?.involvesFinanceOrAccountSecurity ?? "disabled"}`,
+    `  - Risk Level: ${aiSummary?.riskLevel ?? "disabled"}`,
+    `Analysis Source: ${snapshot.source === "attached-email" ? `attached email (${snapshot.reportedAttachmentName ?? "unknown"})` : "current item"}`,
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     `SPF: ${authSummary(headerAnalysis.spf)}`,
     `DKIM: ${authSummary(headerAnalysis.dkim)}`,
     `DMARC: ${authSummary(headerAnalysis.dmarc)}`,
     `Return-Path vs Mail From: ${formatList(headerAnalysis.returnPathAddresses)} | ${formatList(headerAnalysis.mailFromAddresses)}`,
     `Header From vs Reply-To: ${formatList(headerAnalysis.headerFromAddresses)} | ${headerAnalysis.replyToAddresses.length ? formatList(headerAnalysis.replyToAddresses) : "reply-to not present"}`,
     `Sender Local-Part Analysis: ${headerAnalysis.senderLocalPartAnalysis.note}`,
+<<<<<<< HEAD
     `Common Mailbox Provider Sender Domain(s): ${formatList(commonMailboxProviderSenderDomains)}`,
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     `0-hop IP: ${routeIp}`,
     `0-hop RDNS: ${routeRdns}`,
     `URLs: ${urls.length}`,
@@ -568,6 +649,7 @@ export async function runAnalysis(
     ...recommendations.fw.map((item) => `  - ${item}`),
   ].join("\n");
 
+<<<<<<< HEAD
   const aiRecommendation = await analyzeHandlingRecommendation(
     {
       analysisSummary: baseSummary,
@@ -611,6 +693,16 @@ export async function runAnalysis(
     threatIntel: { virustotal, threatbook },
     aiSummary: normalizedAiSummary,
     aiRecommendation: stabilizedRecommendation,
+=======
+  return {
+    headerAnalysis,
+    archiveResults,
+    contentSignals,
+    extracted: { urls, indicators },
+    recommendations,
+    threatIntel: { virustotal, threatbook },
+    aiSummary,
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     summary,
   };
 }

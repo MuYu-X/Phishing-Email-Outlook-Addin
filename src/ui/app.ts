@@ -10,6 +10,7 @@ function extractSummary(report: unknown) {
   return undefined;
 }
 
+<<<<<<< HEAD
 function extractClassification(report: unknown) {
   if (report && typeof report === "object" && "aiRecommendation" in report) {
     const recommendation = (report as { aiRecommendation?: unknown }).aiRecommendation;
@@ -57,6 +58,8 @@ function matchesSimulationRule(
   return rules.find((rule) => normalize(rule.sender) === sender && normalize(rule.subject) === subject) ?? null;
 }
 
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
 export function renderApp(root: HTMLElement) {
   root.innerHTML = `
     <div class="shell">
@@ -68,6 +71,7 @@ export function renderApp(root: HTMLElement) {
         </div>
         <div class="status" id="status">Ready.</div>
       </section>
+<<<<<<< HEAD
       <div id="decisionModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.38);z-index:9999;align-items:center;justify-content:center;padding:16px;">
         <div style="width:min(100%,420px);background:#fff;border:1px solid #d8dee8;border-radius:12px;box-shadow:0 18px 40px rgba(15,23,42,.16);padding:18px;">
           <div id="decisionTitle" style="font:600 18px/1.35 'Segoe UI',Arial,sans-serif;color:#0f172a;margin:0 0 10px;"></div>
@@ -75,21 +79,27 @@ export function renderApp(root: HTMLElement) {
           <div id="decisionActions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;"></div>
         </div>
       </div>
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     </div>
   `;
 
   const status = root.querySelector<HTMLDivElement>("#status")!;
   const reportBtn = root.querySelector<HTMLButtonElement>("#reportBtn")!;
+<<<<<<< HEAD
   const decisionModal = root.querySelector<HTMLDivElement>("#decisionModal")!;
   const decisionTitle = root.querySelector<HTMLDivElement>("#decisionTitle")!;
   const decisionMessage = root.querySelector<HTMLDivElement>("#decisionMessage")!;
   const decisionActions = root.querySelector<HTMLDivElement>("#decisionActions")!;
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
 
   const setStatus = (message: string, kind: "normal" | "ok" | "error" = "normal") => {
     status.textContent = message;
     status.className = `status ${kind === "normal" ? "" : kind}`.trim();
   };
 
+<<<<<<< HEAD
   const submitToSoc = async (summary: string | undefined, sender: string) => {
     setStatus("Opening SOC report draft...");
     const config = await getAppConfig();
@@ -125,12 +135,15 @@ export function renderApp(root: HTMLElement) {
       }
     });
 
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   reportBtn.addEventListener("click", async () => {
     try {
       setStatus("Collecting mail snapshot...");
       reportBtn.disabled = true;
 
       const snapshot = await collectCurrentMailSnapshot();
+<<<<<<< HEAD
       const config = await getAppConfig();
       const simulationMatch = matchesSimulationRule(snapshot, config.phishingSimulationRules ?? []);
 
@@ -224,11 +237,28 @@ export function renderApp(root: HTMLElement) {
       }
 
       setStatus("Submission cancelled.");
+=======
+
+      setStatus("Running analysis...");
+      const report = await analyzeMail(snapshot);
+
+      setStatus("Opening SOC report draft...");
+      const config = await getAppConfig();
+      await reportCurrentMailToSoc(config.socMailAddress, {
+        summary: extractSummary(report),
+        sender: snapshot.sender,
+      });
+
+      setStatus("SOC report draft opened.", "ok");
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       setStatus(message, "error");
     } finally {
+<<<<<<< HEAD
       decisionModal.style.display = "none";
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
       reportBtn.disabled = false;
     }
   });

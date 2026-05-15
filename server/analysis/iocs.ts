@@ -31,6 +31,7 @@ function defangSourceUrl(raw: string) {
     .replace(/[)\].,;'"'"'">]+$/g, "");
 }
 
+<<<<<<< HEAD
 function decodeSourceUrl(raw: string) {
   let decoded = defangSourceUrl(raw);
 
@@ -50,6 +51,10 @@ function decodeSourceUrl(raw: string) {
 
 function normalizeUrl(raw: string) {
   const cleaned = decodeSourceUrl(raw);
+=======
+function normalizeUrl(raw: string) {
+  const cleaned = defangSourceUrl(raw);
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
 
   if (!/^(https?:\/\/|www\.)/i.test(cleaned)) {
     return "";
@@ -86,6 +91,7 @@ function normalizeUrl(raw: string) {
   }
 }
 
+<<<<<<< HEAD
 function extractRawUrlCandidates(raw: string) {
   const decoded = decodeSourceUrl(raw);
   const candidates = [raw];
@@ -108,6 +114,9 @@ function extractRawUrlCandidates(raw: string) {
 }
 
 function pushSingleArtifact(
+=======
+function pushArtifact(
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   artifacts: UrlArtifact[],
   seen: Set<string>,
   raw: string,
@@ -116,13 +125,18 @@ function pushSingleArtifact(
 ) {
   const normalized = normalizeUrl(raw);
   if (!normalized) return;
+<<<<<<< HEAD
   const displayRaw = decodeSourceUrl(raw);
+=======
+  const displayRaw = defangSourceUrl(raw);
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   const key = `${source}:${container ?? ""}:${normalized}`;
   if (seen.has(key)) return;
   seen.add(key);
   artifacts.push({ raw: displayRaw, url: normalized, source, container });
 }
 
+<<<<<<< HEAD
 function pushArtifact(
   artifacts: UrlArtifact[],
   seen: Set<string>,
@@ -135,6 +149,8 @@ function pushArtifact(
   }
 }
 
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
 function extractUrlsFromText(
   text: string,
   source: UrlArtifact["source"],
@@ -556,6 +572,7 @@ export async function extractUrlsAsync(snapshot: MailSnapshot): Promise<string[]
   return [...new Set((await extractUrlArtifactsAsync(snapshot)).map((item) => item.url))];
 }
 
+<<<<<<< HEAD
 function extractHostnameFromUrl(value: string) {
   try {
     return new URL(value).hostname.toLowerCase();
@@ -567,6 +584,10 @@ function extractHostnameFromUrl(value: string) {
 export function buildIndicators(input: {
   urls: string[];
   urlHostDomains?: string[];
+=======
+export function buildIndicators(input: {
+  urls: string[];
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   routerIps: string[];
   routerDomains?: string[];
   headerFromDomains: string[];
@@ -574,10 +595,15 @@ export function buildIndicators(input: {
   attachmentHashes: string[];
 }): Ioc[] {
   const indicators: Ioc[] = [];
+<<<<<<< HEAD
   const urlDomains = input.urlHostDomains ?? [...new Set(input.urls.map(extractHostnameFromUrl).filter(Boolean))];
 
   for (const value of input.urls) indicators.push({ kind: "url", value, source: "body" });
   for (const value of urlDomains) indicators.push({ kind: "domain", value, source: "url-host" });
+=======
+
+  for (const value of input.urls) indicators.push({ kind: "url", value, source: "body" });
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   for (const value of input.routerIps) indicators.push({ kind: "ip", value, source: "received" });
   for (const value of input.routerDomains ?? []) indicators.push({ kind: "domain", value, source: "received-rdns" });
   for (const value of input.headerFromDomains) indicators.push({ kind: "domain", value, source: "from" });

@@ -5,6 +5,7 @@ export type AiSummary = {
   pretextingScenario: string;
   asksForSensitiveCredentials: string;
   involvesFinanceOrAccountSecurity: string;
+<<<<<<< HEAD
   isMarketingOrSpam: string;
   riskLevel: string;
 };
@@ -16,6 +17,11 @@ export type AiRecommendation = {
   rationale: string;
 };
 
+=======
+  riskLevel: string;
+};
+
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
 function extractJson(text: string) {
   const fenced = text.match(/```json\s*([\s\S]*?)```/i)?.[1];
   if (fenced) return fenced.trim();
@@ -52,8 +58,11 @@ export async function analyzeMailSemantics(
     "",
     "Perform a deep behavioral assessment of the provided email content.",
     "Return strict JSON only. Do not include any extra explanation.",
+<<<<<<< HEAD
     "Be careful not to over-classify routine notifications as phishing.",
     "System notifications, account activity alerts, reminders, shipping updates, receipts, newsletters, and informational notices are not phishing by default unless they push credential theft, unofficial payment, risky login/verification flow, or deceptive impersonation.",
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     "",
     "Required fields:",
     '1. intent: Email intent in concise English, such as "login", "password reset", "financial coordination", "executive impersonation", "urgent notice", or "unknown".',
@@ -62,8 +71,12 @@ export async function analyzeMailSemantics(
     '4. pretextingScenario: Describe the false scenario or assumed identity the sender wants the recipient to believe, in one English sentence.',
     '5. asksForSensitiveCredentials: Whether the email requests sensitive credentials or pushes the recipient into an unofficial process. Output "yes: ..." or "no".',
     '6. involvesFinanceOrAccountSecurity: Whether the email involves money movement, payment approval, account access, or permission change. Output "yes: ..." or "no".',
+<<<<<<< HEAD
     '7. isMarketingOrSpam: Whether the email is marketing, promotional content, newsletter-style outreach, unsolicited advertising, or general spam. Output "yes: ..." or "no".',
     '8. riskLevel: Risk level from a social engineering perspective. Use one of: low, medium, high, critical.',
+=======
+    '7. riskLevel: Risk level from a social engineering perspective. Use one of: low, medium, high, critical.',
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
     "",
     "Data to analyze:",
     `Subject: ${input.subject || "(empty)"}`,
@@ -117,6 +130,7 @@ export async function analyzeMailSemantics(
     pretextingScenario: parsed.pretextingScenario?.trim() || "no obvious pretext identified",
     asksForSensitiveCredentials: parsed.asksForSensitiveCredentials?.trim() || "no",
     involvesFinanceOrAccountSecurity: parsed.involvesFinanceOrAccountSecurity?.trim() || "no",
+<<<<<<< HEAD
     isMarketingOrSpam: parsed.isMarketingOrSpam?.trim() || "no",
     riskLevel: parsed.riskLevel?.trim() || "medium",
   };
@@ -211,3 +225,8 @@ export async function analyzeHandlingRecommendation(
     rationale: parsed.rationale?.trim() || "The AI recommendation did not include a clear rationale.",
   };
 }
+=======
+    riskLevel: parsed.riskLevel?.trim() || "medium",
+  };
+}
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd

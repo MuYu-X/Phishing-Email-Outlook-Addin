@@ -4,7 +4,10 @@ import cors from "cors";
 import { runAnalysis } from "./analysis/pipeline";
 import { persistAnalysisResult } from "./storage";
 import type { MailSnapshot } from "./types";
+<<<<<<< HEAD
 import { loadPhishingSimulationRules } from "./phishing-simulation";
+=======
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
 
 const app = express();
 const port = Number(process.env.PORT ?? 4000);
@@ -16,10 +19,16 @@ app.get("/health", (_req, res) => {
   res.json({ ok: true });
 });
 
+<<<<<<< HEAD
 app.get("/api/config", async (_req, res) => {
   res.json({
     socMailAddress: process.env.SOC_MAIL_ADDRESS ?? "",
     phishingSimulationRules: await loadPhishingSimulationRules(),
+=======
+app.get("/api/config", (_req, res) => {
+  res.json({
+    socMailAddress: process.env.SOC_MAIL_ADDRESS ?? "",
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   });
 });
 

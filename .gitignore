@@ -2,3 +2,8 @@ node_modules
 dist
 .env
 *.log
+<<<<<<< HEAD
+=======
+analysis-results
+.npm-cache
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd

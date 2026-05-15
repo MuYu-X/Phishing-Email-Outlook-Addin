@@ -1,5 +1,6 @@
 import type { MailSnapshot } from "../types";
 
+<<<<<<< HEAD
 export async function getAppConfig(): Promise<{
   socMailAddress: string;
   phishingSimulationRules?: Array<{
@@ -7,6 +8,9 @@ export async function getAppConfig(): Promise<{
     subject: string;
   }>;
 }> {
+=======
+export async function getAppConfig(): Promise<{ socMailAddress: string }> {
+>>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
   const response = await fetch("/api/config");
   if (!response.ok) {
     throw new Error(await response.text());
