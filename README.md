@@ -241,6 +241,3 @@ If you plan to publish it on GitHub, it is recommended to add a formal license s
 - MIT License
 - Apache License 2.0
 - BSD 3-Clause License
-
-If you want the simplest permissive option, MIT is usually the easiest choice.
->>>>>>> e94c6b30ad53fca1431be7a629e352ffd0b7bfdd
