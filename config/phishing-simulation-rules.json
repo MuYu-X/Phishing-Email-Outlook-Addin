@@ -1,0 +1,10 @@
+[
+  {
+    "sender": "no-reply@example.org",
+    "subject": "xxxxxxxxxxxxxxxx"
+  },
+  {
+    "sender": "no-reply@example.org",
+    "subject": "[Simulation] Password Reset Notice"
+  }
+]
